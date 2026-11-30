@@ -102,7 +102,7 @@ export default function CreateGamePage() {
                 disabled={loading}
                 className="w-full py-3.5 px-6 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-50 transition font-semibold text-lg shadow-lg shadow-red-600/25 cursor-pointer"
               >
-                {loading ? 'Se creează...' : 'Generează codul jocului'}
+                {loading ? 'Se creeaza...' : 'Genereaza codul'}
               </button>
             </form>
           </>
