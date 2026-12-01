@@ -99,7 +99,7 @@ export default function JoinGamePage() {
                   type="text"
                   value={player2Name}
                   onChange={(e) => setPlayer2Name(e.target.value)}
-                  placeholder="e.g. Alex"
+                  placeholder="e.g. Ioan"
                   className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
                 />
               </div>

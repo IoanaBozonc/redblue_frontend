@@ -129,7 +129,7 @@ export default function CreateGamePage() {
               onClick={handleCopyCode}
               className="w-full py-3 px-6 rounded-xl bg-slate-800 hover:bg-slate-700 transition font-medium mb-3 cursor-pointer"
             >
-              {copied ? 'Code copied!' : 'Copy Code'}
+              {copied ? 'Code copied!' : 'Copy code'}
             </button>
 
             <Link
