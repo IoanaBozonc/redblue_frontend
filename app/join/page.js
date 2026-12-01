@@ -17,7 +17,7 @@ export default function JoinGamePage() {
     setError('');
 
     if (!code.trim() || !player2Name.trim()) {
-      setError('Te rog sa introduci atat codul jocului, cat si numele tau.');
+      setError('Please enter both the game code and your name.');
       return;
     }
 
@@ -35,13 +35,13 @@ export default function JoinGamePage() {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        setError(data.message || 'Nu am putut intra in joc.');
+        setError(data.message || 'Could not join the game.');
         return;
       }
 
       setJoinedGame(data.game);
     } catch (err) {
-      setError('Nu m-am putut conecta la server. Verifica daca backend-ul ruleaza pe portul 5000.');
+      setError('Could not connect to the server. Make sure the backend is running on port 5000.');
     } finally {
       setLoading(false);
     }
@@ -58,14 +58,14 @@ export default function JoinGamePage() {
           href="/"
           className="inline-block text-xs text-slate-400 hover:text-white transition mb-6"
         >
-          ← Inapoi la meniu
+          ← Back to menu
         </Link>
 
         {!joinedGame ? (
           <>
-            <h1 className="text-3xl font-bold mb-2">Intra intr-un joc</h1>
+            <h1 className="text-3xl font-bold mb-2">Join game</h1>
             <p className="text-slate-400 text-sm mb-6">
-              Introdu codul de 9 caractere primit de la prietenul tau si numele tau de jucator.
+              Enter the 9-character code from your friend and your player name.
             </p>
 
             <form onSubmit={handleJoinGame} className="space-y-4">
@@ -74,7 +74,7 @@ export default function JoinGamePage() {
                   htmlFor="gameCode"
                   className="block text-sm font-medium text-slate-300 mb-2"
                 >
-                  Codul jocului
+                  Game Code
                 </label>
                 <input
                   id="gameCode"
@@ -82,7 +82,7 @@ export default function JoinGamePage() {
                   maxLength={9}
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
-                  placeholder="Ex: A7K9P2M4X"
+                  placeholder="e.g. A7K9P2M4X"
                   className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono tracking-widest uppercase placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
                 />
               </div>
@@ -92,14 +92,14 @@ export default function JoinGamePage() {
                   htmlFor="player2Name"
                   className="block text-sm font-medium text-slate-300 mb-2"
                 >
-                  Numele tau (Jucator 2)
+                  Your name (Player 2)
                 </label>
                 <input
                   id="player2Name"
                   type="text"
                   value={player2Name}
                   onChange={(e) => setPlayer2Name(e.target.value)}
-                  placeholder="Ex: Ionut"
+                  placeholder="e.g. Alex"
                   className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
                 />
               </div>
@@ -115,20 +115,20 @@ export default function JoinGamePage() {
                 disabled={loading}
                 className="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 transition font-semibold text-lg shadow-lg shadow-blue-600/25 cursor-pointer"
               >
-                {loading ? 'Se verifica...' : 'Intra in joc'}
+                {loading ? 'Checking...' : 'Join Game'}
               </button>
             </form>
           </>
         ) : (
           <div className="text-center">
             <p className="text-xs uppercase tracking-widest text-green-400 font-semibold mb-2">
-              Conectat la joc
+              Connected to game
             </p>
             <h2 className="text-2xl font-bold mb-2">
               {joinedGame.player1Name} vs {joinedGame.player2Name}
             </h2>
             <p className="text-slate-400 text-sm mb-6">
-              Ai intrat cu succes in camera cu codul:
+              You have successfully joined the room with code:
             </p>
 
             <div className="bg-slate-950 border border-slate-700 rounded-xl p-4 mb-6">
@@ -141,7 +141,7 @@ export default function JoinGamePage() {
               href={`/game/${joinedGame.guid}`}
               className="block w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 transition font-semibold shadow-lg shadow-blue-600/25"
             >
-              Intra in camera de joc
+              Enter game room
             </Link>
           </div>
         )}

@@ -9,7 +9,7 @@ export default function HomePage() {
 
       <div className="relative z-10 w-full max-w-md bg-slate-900/80 border border-slate-800 rounded-2xl p-8 shadow-2xl text-center">
         <p className="text-xs uppercase tracking-[0.25em] text-slate-400 mb-2">
-          Joc de strategie • 2 Jucatori
+          Strategy game • 2 Players
         </p>
 
         <h1 className="text-5xl font-extrabold tracking-tight mb-3">
@@ -18,7 +18,7 @@ export default function HomePage() {
         </h1>
 
         <p className="text-slate-300 text-sm mb-8">
-          Creeaza o camera noua si trimite codul prietenului tau sau intra intr-un joc existent.
+          Create a new room and share the code with your friend or join an existing game.
         </p>
 
         <div className="flex flex-col gap-4">
@@ -26,21 +26,21 @@ export default function HomePage() {
             href="/create"
             className="w-full py-3.5 px-6 rounded-xl bg-red-600 hover:bg-red-500 transition font-semibold text-lg shadow-lg shadow-red-600/25"
           >
-            Creeaza joc nou
+            Create new game
           </Link>
 
           <Link
             href="/join"
             className="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 transition font-semibold text-lg shadow-lg shadow-blue-600/25"
           >
-            Intra intr-un joc
+            Join game
           </Link>
         </div>
 
         <div className="mt-8 pt-6 border-t border-slate-800 text-left text-xs text-slate-400 space-y-1.5">
-          <p className="font-semibold text-slate-300">Cum începi:</p>
-          <p>1. Jucatorul 1 creeaza jocul si primeste un cod de 9 caractere.</p>
-          <p>2. Jucatorul 2 introduce codul pentru a intra in aceeasi sesiune.</p>
+          <p className="font-semibold text-slate-300">How to start:</p>
+          <p>1. Player 1 creates the game and gets a 9-character code.</p>
+          <p>2. Player 2 enters the code to join the same session.</p>
         </div>
       </div>
     </main>

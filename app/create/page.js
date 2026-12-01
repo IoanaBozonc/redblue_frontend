@@ -17,7 +17,7 @@ export default function CreateGamePage() {
     setError('');
 
     if (!player1Name.trim()) {
-      setError('Te rog sa introduci numele tau.');
+      setError('Please enter your name:');
       return;
     }
 
@@ -32,13 +32,13 @@ export default function CreateGamePage() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.message || 'Nu am putut crea jocul.');
+        setError(data.message || 'Could not create the game.');
         return;
       }
 
       setCreatedGame(data);
     } catch (err) {
-      setError('Nu m-am putut conecta la server. Verifica daca backend-ul ruleaza pe portul 5000.');
+      setError('Could not connect to the server. Make sure the backend is running on port 5000.');
     } finally {
       setLoading(false);
     }
@@ -63,14 +63,14 @@ export default function CreateGamePage() {
           href="/"
           className="inline-block text-xs text-slate-400 hover:text-white transition mb-6"
         >
-          ← Inapoi la meniu
+          ← Back to menu
         </Link>
 
         {!createdGame ? (
           <>
-            <h1 className="text-3xl font-bold mb-2">Creeaza joc nou</h1>
+            <h1 className="text-3xl font-bold mb-2">Create new game</h1>
             <p className="text-slate-400 text-sm mb-6">
-              Introdu numele tau de jucator ca sa generezi un cod.
+              Enter your player name to generate a room code
             </p>
 
             <form onSubmit={handleCreateGame} className="space-y-4">
@@ -79,14 +79,14 @@ export default function CreateGamePage() {
                   htmlFor="player1Name"
                   className="block text-sm font-medium text-slate-300 mb-2"
                 >
-                  Numele tau (Jucator 1)
+                  Your name (Player 1)
                 </label>
                 <input
                   id="player1Name"
                   type="text"
                   value={player1Name}
                   onChange={(e) => setPlayer1Name(e.target.value)}
-                  placeholder="Ex: Ioana"
+                  placeholder="e.g. Ioana"
                   className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-red-500 transition"
                 />
               </div>
@@ -102,20 +102,20 @@ export default function CreateGamePage() {
                 disabled={loading}
                 className="w-full py-3.5 px-6 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-50 transition font-semibold text-lg shadow-lg shadow-red-600/25 cursor-pointer"
               >
-                {loading ? 'Se creeaza...' : 'Genereaza codul'}
+                {loading ? 'Creating...' : 'Generate game code'}
               </button>
             </form>
           </>
         ) : (
           <div className="text-center">
             <p className="text-xs uppercase tracking-widest text-green-400 font-semibold mb-2">
-              Joc creat cu succes
+              Game created successfully!!!
             </p>
             <h2 className="text-2xl font-bold mb-2">
-              Salut, {createdGame.player1Name}!
+              Hello, {createdGame.player1Name}!
             </h2>
             <p className="text-slate-400 text-sm mb-6">
-              Trimite codul de mai jos prietenului tau ca sa intre în joc:
+              Share the code below with your friend so they can join the game:
             </p>
 
             <div className="bg-slate-950 border border-slate-700 rounded-xl p-4 mb-4">
@@ -129,14 +129,14 @@ export default function CreateGamePage() {
               onClick={handleCopyCode}
               className="w-full py-3 px-6 rounded-xl bg-slate-800 hover:bg-slate-700 transition font-medium mb-3 cursor-pointer"
             >
-              {copied ? 'Cod copiat!' : 'Copiază codul'}
+              {copied ? 'Code copied!' : 'Copy Code'}
             </button>
 
             <Link
               href={`/game/${createdGame.guid}`}
               className="block w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 transition font-semibold shadow-lg shadow-blue-600/25"
             >
-              Intra in joc
+              Enter game room
             </Link>
           </div>
         )}

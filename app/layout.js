@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "RedBlue",
-  description: "Joc de strategie",
+  description: "strategy game",
 };
 
 export default function RootLayout({ children }) {
