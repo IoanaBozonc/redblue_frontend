@@ -17,7 +17,7 @@ export default function GamesListPage() {
 
   const pageSize = 5;
 
-  // aduce lista de jocuri din backend cu filtre si paginare
+  // Aduce lista de jocuri din backend cu filtre si paginare
   async function fetchGames(currentPage, currentStatus, currentCode) {
     setLoading(true);
     setError('');
@@ -53,18 +53,18 @@ export default function GamesListPage() {
     }
   }
 
-  // reincarca lista cand se schimba pagina, statusul sau codul cautat
+  // Reincarca lista cand se schimba pagina, statusul sau codul cautat
   useEffect(() => {
     fetchGames(page, statusFilter, appliedCode);
   }, [page, statusFilter, appliedCode]);
 
-  // schimba filtrul de status si revine la pagina 1
+  // Schimba filtrul de status si revine la pagina 1
   function handleStatusChange(newStatus) {
     setStatusFilter(newStatus);
     setPage(1);
   }
 
-  // aplica cautarea dupa cod si reseteaza la prima pagina
+  // Aplica cautarea dupa cod si reseteaza la prima pagina
   function handleSearchSubmit(e) {
     e.preventDefault();
     setAppliedCode(codeSearch.trim().toUpperCase());
@@ -112,13 +112,14 @@ export default function GamesListPage() {
         </div>
 
         {/* Filtre de status si cautare dupa cod */}
-        <div className="flex flex-col sm:flex-row gap-3 justify-between mb-6">
+        <div className="flex flex-col md:flex-row md:items-center gap-3 justify-between mb-6">
           <div className="flex flex-wrap gap-2">
             {[
               { label: 'All', value: '' },
               { label: 'Waiting', value: 'waiting' },
               { label: 'Ongoing', value: 'ongoing' },
               { label: 'Finished', value: 'finished' },
+              { label: 'Expired', value: 'expired' },
             ].map((option) => (
               <button
                 key={option.label}
@@ -199,6 +200,8 @@ export default function GamesListPage() {
                           ? 'bg-green-950/60 text-green-400 border-green-800'
                           : game.status === 'waiting'
                           ? 'bg-amber-950/60 text-amber-400 border-amber-800'
+                          : game.status === 'expired'
+                          ? 'bg-red-950/60 text-red-400 border-red-800'
                           : 'bg-slate-900 text-slate-400 border-slate-700'
                       }`}
                     >
@@ -213,7 +216,7 @@ export default function GamesListPage() {
                     <span className="text-red-400 font-semibold">{game.player1Name}</span>
                     <span className="text-slate-500 mx-2">vs</span>
                     <span className={game.player2Name ? 'text-blue-400 font-semibold' : 'text-slate-500 italic'}>
-                      {game.player2Name || 'Waiting for player...'}
+                      {game.player2Name || (game.status === 'expired' ? 'No opponent joined' : 'Waiting for player...')}
                     </span>
                   </p>
                 </div>
