@@ -480,7 +480,7 @@ export default function GameRoomPage() {
                           Both players are connected!
                         </p>
                         <p className="text-sm text-slate-300">
-                          Ready to play Round {game.currentRound} of {TOTAL_ROUNDS}.
+                          Ready to play round {game.currentRound} of {TOTAL_ROUNDS}.
                         </p>
                       </div>
                       <span className="px-4 py-2 rounded-xl bg-green-950/60 border border-green-500/30 text-xs font-mono uppercase tracking-wider text-green-300">

@@ -229,7 +229,7 @@ export default function GamesListPage() {
                 {games.map((game) => (
                   <div
                     key={game.guid || game._id}
-                    className="group flex items-center justify-between gap-4 bg-slate-900/60 hover:bg-slate-900/90 border border-white/10 hover:border-white/20 rounded-2xl px-5 py-4 transition-all"
+                    className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900/60 hover:bg-slate-900/90 border border-white/10 hover:border-white/20 rounded-2xl px-5 py-4 transition-all"
                   >
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex flex-wrap items-center gap-2.5">
@@ -272,13 +272,25 @@ export default function GamesListPage() {
                       </p>
                     </div>
 
-                    <Link
-                      href={`/game/${game.guid}`}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-xs font-semibold text-slate-100 transition shrink-0"
-                    >
-                      <span>Open room</span>
-                      <span className="group-hover:translate-x-0.5 transition-transform">→</span>
-                    </Link>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {game.status === 'waiting' && (
+                        <Link
+                          href={`/join?code=${encodeURIComponent(game.code)}`}
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#172e6e] to-[#1d4ed8] hover:from-[#1e3a8a] hover:to-[#2563eb] border border-blue-400/30 border-b-2 border-b-blue-950 active:translate-y-0.5 text-xs font-bold text-white shadow-md shadow-blue-950/50 transition-all"
+                        >
+                          <span>Join</span>
+                          <span>→</span>
+                        </Link>
+                      )}
+
+                      <Link
+                        href={`/game/${game.guid}`}
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-xs font-semibold text-slate-100 transition"
+                      >
+                        <span>Open room</span>
+                        <span className="group-hover:translate-x-0.5 transition-transform">→</span>
+                      </Link>
+                    </div>
                   </div>
                 ))}
               </div>

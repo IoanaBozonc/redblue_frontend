@@ -1,15 +1,25 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 
-export default function JoinGamePage() {
+function JoinGameContent() {
   const router = useRouter();
-  const [code, setCode] = useState('');
+  const searchParams = useSearchParams();
+  const codeFromUrl = searchParams.get('code') || '';
+
+  const [code, setCode] = useState(codeFromUrl);
   const [player2Name, setPlayer2Name] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  // Sincronizeaza codul daca pagina e deschisa direct cu ?code=...
+  useEffect(() => {
+    if (codeFromUrl) {
+      setCode(codeFromUrl);
+    }
+  }, [codeFromUrl]);
 
   const cleanCode = code.replace(/\s+/g, '').toUpperCase().slice(0, 9);
 
@@ -214,7 +224,7 @@ export default function JoinGamePage() {
                         id="roomCode"
                         type="text"
                         maxLength={9}
-                        autoFocus
+                        autoFocus={!codeFromUrl}
                         value={cleanCode}
                         onChange={(e) => {
                           setCode(e.target.value);
@@ -242,12 +252,13 @@ export default function JoinGamePage() {
                         id="player2Name"
                         type="text"
                         maxLength={24}
+                        autoFocus={Boolean(codeFromUrl)}
                         value={player2Name}
                         onChange={(e) => {
                           setPlayer2Name(e.target.value);
                           if (error) setError('');
                         }}
-                        placeholder="e.g. Alex"
+                        placeholder="e.g. Ioan"
                         className="w-full px-4 py-3.5 rounded-2xl bg-slate-950/80 border border-white/15 text-base font-medium text-white placeholder-slate-500 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 transition"
                       />
                     </div>
@@ -276,5 +287,19 @@ export default function JoinGamePage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function JoinGamePage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-[#07090f] text-white flex items-center justify-center">
+          <p className="text-slate-400 animate-pulse text-sm">Loading join page...</p>
+        </main>
+      }
+    >
+      <JoinGameContent />
+    </Suspense>
   );
 }
