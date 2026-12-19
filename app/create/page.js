@@ -36,6 +36,7 @@ export default function CreateGamePage() {
         return;
       }
 
+      sessionStorage.setItem(`redblue_role_${data.guid}`, 'player1');
       router.push(`/game/${data.guid}`);
     } catch (err) {
       setError('Could not connect to the server. Make sure the backend is running on port 5000.');
