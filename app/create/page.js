@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 export default function CreateGamePage() {
+  //throw new Error('Test eroare RedBlue'); testam pagina start new 
+  //game sa vedem cum aratsa cand e eroare
   const router = useRouter();
   const [player1Name, setPlayer1Name] = useState('');
   const [loading, setLoading] = useState(false);
